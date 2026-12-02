@@ -1,0 +1,68 @@
+// Textes de la carte en trois langues. La langue est choisie à la compilation (VITE_LANGUE = fr, es ou it).
+export const LANGUES = {
+  fr: {
+    page: 'La prison de Qincheng s’agrandit',
+    titre: 'Le pouvoir chinois a lancé en 2026 des travaux d’agrandissement de la prison de Qincheng',
+    chapo: 'Surnommée la «cage des tigres», cette prison du nord de Pékin accueille les dirigeants déchus du Parti, de Bo Xilai à Zhou Yongkang.',
+    source: 'Sources : Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Carte : Le Grand Continent',
+    dates: ['Mai 2016', 'Janvier 2026'],
+    courts: ['mai 2016', 'janvier 2026'],
+    phases: ['avant les travaux', 'une caserne, un bloc rénové, de nouveaux chantiers'],
+    cle: ['Construit ou rénové depuis 2016', 'Chantier signalé en 2026'],
+    lire: 'Lire', pause: 'Pause', rejouer: 'Rejouer',
+    carte: 'Images satellites animées de la prison de Qincheng, au nord de Pékin, de mai 2016 à 2026 : construction d’une caserne à l’ouest à partir de 2021, rénovation d’un bloc de cellules au nord-est avec des enclos d’exercice, puis en 2026 démolition de deux blocs au nord pour un nouveau complexe de cellules, chantier à l’est et agrandissement du bloc administratif.',
+    prison: 'Prison de Qincheng',
+    monts: ['Contreforts', 'des monts Yan'],
+    pekin: 'Place Tian’anmen, 37 km',
+    caserne: ['Une caserne', 'environ 6 ha', 'sans doute pour la police'],
+    renove: ['Bloc rénové', '2021-2022', 'avec enclos d’exercice'],
+    cellules: ['Deux blocs rasés', '+300 cellules au moins', 'soit 50 % de cellules en plus'],
+    est: ['Chantier', 'côté logements du personnel'],
+    admin: 'Administration agrandie',
+    aller: (d) => `Afficher la prison en ${d}`
+  },
+  es: {
+    page: 'La prisión de Qincheng se amplía',
+    titre: 'El poder chino inició en 2026 obras de ampliación de la prisión de Qincheng',
+    chapo: 'Apodada la «jaula de los tigres», esta prisión del norte de Pekín alberga a los dirigentes caídos del Partido, de Bo Xilai a Zhou Yongkang.',
+    source: 'Fuentes: Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Mapa: El Grand Continent',
+    dates: ['Mayo de 2016', 'Enero de 2026'],
+    courts: ['mayo de 2016', 'enero de 2026'],
+    phases: ['antes de las obras', 'un cuartel, un bloque renovado, nuevas obras'],
+    cle: ['Construido o renovado desde 2016', 'Obras señaladas en 2026'],
+    lire: 'Reproducir', pause: 'Pausa', rejouer: 'Repetir',
+    carte: 'Imágenes satelitales animadas de la prisión de Qincheng, al norte de Pekín, de mayo de 2016 a 2026: construcción de un cuartel al oeste a partir de 2021, renovación de un bloque de celdas al noreste con patios de ejercicio y, en 2026, demolición de dos bloques al norte para un nuevo complejo de celdas, obras al este y ampliación del bloque administrativo.',
+    prison: 'Prisión de Qincheng',
+    monts: ['Estribaciones', 'de los montes Yan'],
+    pekin: 'Plaza de Tiananmén, 37 km',
+    caserne: ['Un cuartel', 'unas 6 ha', 'probablemente para la policía'],
+    renove: ['Bloque renovado', '2021-2022', 'con patios de ejercicio'],
+    cellules: ['Dos bloques derribados', '+300 celdas como mínimo', 'un 50 % más de celdas'],
+    est: ['Obras', 'zona de viviendas del personal'],
+    admin: 'Administración ampliada',
+    aller: (d) => `Mostrar la prisión en ${d}`
+  },
+  it: {
+    page: 'Il carcere di Qincheng si allarga',
+    titre: 'Il potere cinese ha avviato nel 2026 lavori di ampliamento del carcere di Qincheng',
+    chapo: 'Soprannominato la «gabbia delle tigri», questo carcere a nord di Pechino ospita i dirigenti caduti in disgrazia del Partito, da Bo Xilai a Zhou Yongkang.',
+    source: 'Fonti: Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Mappa: Il Grand Continent',
+    dates: ['Maggio 2016', 'Gennaio 2026'],
+    courts: ['maggio 2016', 'gennaio 2026'],
+    phases: ['prima dei lavori', 'una caserma, un blocco ristrutturato, nuovi cantieri'],
+    cle: ['Costruito o ristrutturato dal 2016', 'Cantiere segnalato nel 2026'],
+    lire: 'Riproduci', pause: 'Pausa', rejouer: 'Rivedi',
+    carte: 'Immagini satellitari animate del carcere di Qincheng, a nord di Pechino, da maggio 2016 al 2026: costruzione di una caserma a ovest dal 2021, ristrutturazione di un blocco di celle a nord-est con recinti per l’ora d’aria e, nel 2026, demolizione di due blocchi a nord per un nuovo complesso di celle, cantiere a est e ampliamento del blocco amministrativo.',
+    prison: 'Carcere di Qincheng',
+    monts: ['Contrafforti', 'dei monti Yan'],
+    pekin: 'Piazza Tienanmen, 37 km',
+    caserne: ['Una caserma', 'circa 6 ha', 'probabilmente per la polizia'],
+    renove: ['Blocco ristrutturato', '2021-2022', 'con recinti per l’ora d’aria'],
+    cellules: ['Due blocchi demoliti', '+300 celle almeno', 'il 50 % di celle in più'],
+    est: ['Cantiere', 'lato alloggi del personale'],
+    admin: 'Amministrazione ampliata',
+    aller: (d) => `Mostra il carcere nel ${d}`
+  }
+};
+export const LANGUE = (import.meta.env.VITE_LANGUE || 'fr');
+export const T = LANGUES[LANGUE];
