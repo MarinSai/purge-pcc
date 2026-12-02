@@ -208,22 +208,13 @@
   </ul>
 
   <div class="repere">
-    <p class="quand"><span class="jour">{T.dates[d]}</span><span class="net" class:neutre={d === 0}>{T.phases[d]}</span></p>
+    <p class="quand"><span class="jour">{T.dates[d]}</span></p>
     <div class="commandes">
     <div class="annees">
       {#each ANNEES as a, i}
         <button type="button" class:actif={d === i} on:click={() => aller(i)} aria-label={T.aller(T.courts[i])} aria-current={d === i ? 'true' : null}>{a}</button>
       {/each}
     </div>
-    <button class="rejouer" type="button" on:click={bouton}>
-      {#if lecture}
-        <svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" fill="currentColor" /><rect x="8.4" y="1" width="3.6" height="12" fill="currentColor" /></svg>{T.pause}
-      {:else if fini}
-        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12.9 1.2v3.6H9.3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>{T.rejouer}
-      {:else}
-        <svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1 L13 7 L3 13 Z" fill="currentColor" /></svg>{T.lire}
-      {/if}
-    </button>
     </div>
   </div>
 
@@ -258,10 +249,6 @@
     </svg>
 
     <svg class="couche textes" viewBox={vbTxt} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <text class="monts" font-size={(12 * upp).toFixed(3)} stroke-width={(3 * upp).toFixed(3)} text-anchor="middle">
-        {#each T.monts as l, j}<tspan x={(etroit ? MONTS.etroit : MONTS.large)[0]} y={(etroit ? MONTS.etroit : MONTS.large)[1] + j * 14.5 * upp}>{l}</tspan>{/each}
-      </text>
-      <text class="lieu" x={PRISON[0]} y={PRISON[1]} font-size={((etroit ? 15 : 17) * upp).toFixed(3)} stroke-width={(3.6 * upp).toFixed(3)} text-anchor="middle">{T.prison}</text>
       <g class="pekin" transform="translate({(etroit ? PEKIN.etroit : PEKIN.large)[0]} {(etroit ? PEKIN.etroit : PEKIN.large)[1]})">
         <path d="M0,{-9 * upp} L0,{6 * upp} M{-3.5 * upp},{2.5 * upp} L0,{6.5 * upp} L{3.5 * upp},{2.5 * upp}" stroke-width={(1.2 * upp).toFixed(3)} />
         <text x={7 * upp} y={1.5 * upp} font-size={(12 * upp).toFixed(3)} stroke-width={(3.2 * upp).toFixed(3)}>{T.pekin}</text>
@@ -279,11 +266,9 @@
             {#if pts}<polyline class="filet fond" points={pts} /><polyline class="filet" points={pts} /><circle class="bout" cx={ci[0]} cy={ci[1]} r={2.3 * upp} />{/if}
             <g use:mesure={{ nom, cle: upp + '' + etroit }}>
               <text class="note-titre" text-anchor={an} x={xy[0]} y={xy[1]} font-size={(14 * upp).toFixed(3)} stroke-width={(3.4 * upp).toFixed(3)}>{lignes[0]}</text>
-              {#if lignes.length === 3}
+              {#if lignes.length >= 2}
                 <text class="note-chiffre" class:gris={nom === 'renove'} text-anchor={an} x={xy[0]} y={xy[1] + 18 * upp} font-size={(15 * upp).toFixed(3)} stroke-width={(3.4 * upp).toFixed(3)}>{lignes[1]}</text>
-                {#if !etroit}<text class="note-texte" text-anchor={an} x={xy[0]} y={xy[1] + 33 * upp} font-size={(12 * upp).toFixed(3)} stroke-width={(3.2 * upp).toFixed(3)}>{lignes[2]}</text>{/if}
-              {:else if !etroit}
-                <text class="note-texte" text-anchor={an} x={xy[0]} y={xy[1] + 16 * upp} font-size={(12 * upp).toFixed(3)} stroke-width={(3.2 * upp).toFixed(3)}>{lignes[1]}</text>
+                {#if !etroit && lignes[2]}<text class="note-texte" text-anchor={an} x={xy[0]} y={xy[1] + 33 * upp} font-size={(12 * upp).toFixed(3)} stroke-width={(3.2 * upp).toFixed(3)}>{lignes[2]}</text>{/if}
               {/if}
             </g>
           </g>
@@ -293,10 +278,10 @@
 
     <div class="globe" aria-hidden="true"><svg viewBox="-102 -102 204 204">
       <circle r="100" class="g-mer" />
-      <path d={G.land} class="g-terre" />
-      <path d={G.grille} class="g-grille" />
-      <circle cx={G.point[0]} cy={G.point[1]} r="13" class="g-halo" />
-      <circle cx={G.point[0]} cy={G.point[1]} r="6.5" class="g-point" />
+      <path d={G.autres} class="g-terre" />
+      <path d={G.chine} class="g-chine" />
+      <circle cx={G.point[0]} cy={G.point[1]} r="11" class="g-halo" />
+      <circle cx={G.point[0]} cy={G.point[1]} r="5.5" class="g-point" />
     </svg></div>
 
     <div class="echelle" aria-hidden="true"><span>100 m</span><i style="width:{(100 / D.mpu / upp).toFixed(1)}px"></i></div>
@@ -348,10 +333,11 @@
   text.note-texte{font-weight:400;paint-order:stroke;stroke:#101010;stroke-opacity:.6;stroke-linejoin:round}
   svg.image{filter:brightness(1.07) saturate(.92)}
 
-  .globe{position:absolute;top:12px;right:12px;width:86px;height:86px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+  .globe{position:absolute;top:12px;right:12px;width:86px;height:86px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
   .globe svg{display:block;width:100%;height:100%}
   .g-mer{fill:#fff}
-  .g-terre{fill:#d9d9d9}
+  .g-terre{fill:#e4e4e4;stroke:#fff;stroke-width:1}
+  .g-chine{fill:#b4b4b8;stroke:#fff;stroke-width:1}
   .g-grille{fill:none;stroke:#fff;stroke-width:1.1;stroke-opacity:.9}
   .g-point{fill:#dd203c;stroke:#fff;stroke-width:2}
   .g-halo{fill:#dd203c;fill-opacity:.18}
