@@ -133,12 +133,14 @@
     `<path d="${d}" fill="none" stroke="#dd203c" stroke-opacity=".12" stroke-width="5" ${NS}/>` +
     `<path d="${d}" fill="none" stroke="#dd203c" stroke-opacity=".9" stroke-width="1.2" ${NS}/>`;
   // contour net doublé de blanc, lisible sur l'image
-  const trait = (d) => `<path d="${d}" fill="#dd203c" fill-opacity=".14"/>` +
-    `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.6" ${NS}/>` +
-    `<path d="${d}" fill="none" stroke="#dd203c" stroke-width="1.8" ${NS}/>`;
-  const chantier = (d) => `<path d="${d}" fill="url(#hd)"/>` +
-    `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.6" ${NS}/>` +
-    `<path d="${d}" fill="none" stroke="#dd203c" stroke-width="1.8" stroke-dasharray="5 3" ${NS}/>`;
+  // travaux achevés : contour rouge épais sur halo blanc, voile rouge léger
+  const trait = (d) => `<path d="${d}" fill="#ff3b55" fill-opacity=".16"/>` +
+    `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="4.6" ${NS}/>` +
+    `<path d="${d}" fill="none" stroke="#e8203f" stroke-width="2.6" ${NS}/>`;
+  // chantiers de 2026 : aplat rouge franc, liseré blanc en tirets
+  const chantier = (d) => `<path d="${d}" fill="#e8203f" fill-opacity=".5"/>` +
+    `<path d="${d}" fill="none" stroke="#e8203f" stroke-width="3" ${NS}/>` +
+    `<path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 4" ${NS}/>`;
 
   let generation = 0;
   async function preparer(W, Hh, vb, u) {
@@ -203,8 +205,8 @@
   </header>
 
   <ul class="cle" aria-label="Clé de lecture">
-    <li><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="11" fill="rgba(221,32,60,.14)" stroke="#dd203c" stroke-width="1.6"/></svg>{T.cle[0]}</li>
-    <li><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><defs><pattern id="cleh1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#dd203c" stroke-width="1.4"/></pattern></defs><rect x="1.5" y="1.5" width="15" height="11" fill="url(#cleh1)" stroke="#dd203c" stroke-width="1.3" stroke-dasharray="3 2"/></svg>{T.cle[1]}</li>
+    <li><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="11" fill="rgba(232,32,63,.16)" stroke="#e8203f" stroke-width="2"/></svg>{T.cle[0]}</li>
+    <li><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="11" fill="rgba(232,32,63,.6)" stroke="#e8203f" stroke-width="2"/><rect x="1.5" y="1.5" width="15" height="11" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 2"/></svg>{T.cle[1]}</li>
   </ul>
 
   <div class="repere">
@@ -265,9 +267,9 @@
           <g opacity={o.toFixed(3)}>
             {#if pts}<polyline class="filet fond" points={pts} /><polyline class="filet" points={pts} /><circle class="bout" cx={ci[0]} cy={ci[1]} r={2.3 * upp} />{/if}
             <g use:mesure={{ nom, cle: upp + '' + etroit }}>
-              <text class="note-titre" text-anchor={an} x={xy[0]} y={xy[1]} font-size={(14 * upp).toFixed(3)} stroke-width={(3.4 * upp).toFixed(3)}>{lignes[0]}</text>
+              <text class="note-titre" text-anchor={an} x={xy[0]} y={xy[1]} font-size={((etroit ? 14 : 16) * upp).toFixed(3)} stroke-width={(4.2 * upp).toFixed(3)}>{lignes[0]}</text>
               {#if lignes.length >= 2}
-                <text class="note-chiffre" class:gris={nom === 'renove'} text-anchor={an} x={xy[0]} y={xy[1] + 18 * upp} font-size={(15 * upp).toFixed(3)} stroke-width={(3.4 * upp).toFixed(3)}>{lignes[1]}</text>
+                <text class="note-chiffre" class:gris={nom === 'renove'} text-anchor={an} x={xy[0]} y={xy[1] + (etroit ? 18 : 20) * upp} font-size={((etroit ? 14 : 15.5) * upp).toFixed(3)} stroke-width={(4.2 * upp).toFixed(3)}>{lignes[1]}</text>
                 {#if !etroit && lignes[2]}<text class="note-texte" text-anchor={an} x={xy[0]} y={xy[1] + 33 * upp} font-size={(12 * upp).toFixed(3)} stroke-width={(3.2 * upp).toFixed(3)}>{lignes[2]}</text>{/if}
               {/if}
             </g>
@@ -312,7 +314,7 @@
   .rejouer svg{display:block}
 
   .scene{position:relative;line-height:0;overflow:hidden;background:#e4e1dc}
-  .voile{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14px 4px rgba(255,255,255,.85)}
+  .voile{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12px 3px rgba(255,255,255,.7)}
   .couche{position:absolute;inset:0;display:block;width:100%;height:100%}
   img.couche{object-fit:fill;pointer-events:none;user-select:none}
   .anime{will-change:opacity;backface-visibility:hidden}
@@ -320,18 +322,18 @@
   .onde{fill:none;stroke:#dd203c;stroke-width:1.6;vector-effect:non-scaling-stroke}
 
   .textes text{font-family:var(--texte);fill:#fff}
-  text.monts{font-style:italic;fill:#fff;paint-order:stroke;stroke:#1e2a1e;stroke-opacity:.55;stroke-linejoin:round}
-  .textes text.lieu{font-family:var(--titre);font-weight:700;paint-order:stroke;stroke:#101010;stroke-opacity:.55;stroke-linejoin:round}
+  text.monts{font-style:italic;fill:#fff;paint-order:stroke;stroke:#1e2a1e;stroke-opacity:.85;stroke-linejoin:round}
+  .textes text.lieu{font-family:var(--titre);font-weight:700;paint-order:stroke;stroke:#101010;stroke-opacity:.85;stroke-linejoin:round}
   .pekin path{fill:none;stroke:#fff}
-  .pekin text{font-weight:500;paint-order:stroke;stroke:#101010;stroke-opacity:.6;stroke-linejoin:round}
-  .filet{fill:none;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-  .filet.fond{stroke:#101010;stroke-opacity:.45;stroke-width:3}
+  .pekin text{font-weight:500;paint-order:stroke;stroke:#101010;stroke-opacity:.85;stroke-linejoin:round}
+  .filet{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .filet.fond{stroke:#101010;stroke-opacity:.7;stroke-width:3.6}
   .bout{fill:#fff;stroke:#101010;stroke-opacity:.6;stroke-width:1.2;vector-effect:non-scaling-stroke}
-  .textes text.note-titre{font-family:var(--titre);font-weight:700;paint-order:stroke;stroke:#101010;stroke-opacity:.6;stroke-linejoin:round}
-  text.note-chiffre{font-weight:600;fill:#ff9aa8;paint-order:stroke;stroke:#101010;stroke-opacity:.6;stroke-linejoin:round;font-variant-numeric:lining-nums}
+  .textes text.note-titre{font-family:var(--titre);font-weight:700;paint-order:stroke;stroke:#101010;stroke-opacity:.85;stroke-linejoin:round}
+  text.note-chiffre{font-weight:600;fill:#ff7d90;paint-order:stroke;stroke:#101010;stroke-opacity:.85;stroke-linejoin:round;font-variant-numeric:lining-nums}
   text.note-chiffre.gris{fill:#fff}
-  text.note-texte{font-weight:400;paint-order:stroke;stroke:#101010;stroke-opacity:.6;stroke-linejoin:round}
-  svg.image{filter:brightness(1.07) saturate(.92)}
+  text.note-texte{font-weight:400;paint-order:stroke;stroke:#101010;stroke-opacity:.85;stroke-linejoin:round}
+  svg.image{filter:brightness(.8) saturate(.45) contrast(1.06)}
 
   .globe{position:absolute;top:12px;right:12px;width:86px;height:86px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
   .globe svg{display:block;width:100%;height:100%}
