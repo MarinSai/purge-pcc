@@ -2,8 +2,8 @@
 export const LANGUES = {
   fr: {
     page: 'La prison de Qincheng s’agrandit',
-    titre: 'Le pouvoir chinois a lancé en 2026 des travaux d’agrandissement de la prison de Qincheng',
-    chapo: 'Surnommée la «cage des tigres», cette prison du nord de Pékin accueille les dirigeants déchus du Parti, de Bo Xilai à Zhou Yongkang.',
+    titre: 'Le pouvoir chinois a lancé début 2026 des travaux d’agrandissement de la prison de Qincheng',
+    chapo: 'Cette prison du nord de Pékin accueille les dirigeants déchus du Parti, de Bo Xilai à Zhou Yongkang.',
     source: 'Sources : Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Carte : Le Grand Continent',
     dates: ['Mai 2016', 'Janvier 2026'],
     courts: ['mai 2016', 'janvier 2026'],
@@ -23,8 +23,8 @@ export const LANGUES = {
   },
   es: {
     page: 'La prisión de Qincheng se amplía',
-    titre: 'El poder chino inició en 2026 obras de ampliación de la prisión de Qincheng',
-    chapo: 'Apodada la «jaula de los tigres», esta prisión del norte de Pekín alberga a los dirigentes caídos del Partido, de Bo Xilai a Zhou Yongkang.',
+    titre: 'El poder chino inició a principios de 2026 obras de ampliación de la prisión de Qincheng',
+    chapo: 'Esta prisión del norte de Pekín alberga a los dirigentes caídos del Partido, de Bo Xilai a Zhou Yongkang.',
     source: 'Fuentes: Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Mapa: El Grand Continent',
     dates: ['Mayo de 2016', 'Enero de 2026'],
     courts: ['mayo de 2016', 'enero de 2026'],
@@ -44,8 +44,8 @@ export const LANGUES = {
   },
   it: {
     page: 'Il carcere di Qincheng si allarga',
-    titre: 'Il potere cinese ha avviato nel 2026 lavori di ampliamento del carcere di Qincheng',
-    chapo: 'Soprannominato la «gabbia delle tigri», questo carcere a nord di Pechino ospita i dirigenti caduti in disgrazia del Partito, da Bo Xilai a Zhou Yongkang.',
+    titre: 'Il potere cinese ha avviato all’inizio del 2026 lavori di ampliamento del carcere di Qincheng',
+    chapo: 'Questo carcere a nord di Pechino ospita i dirigenti caduti in disgrazia del Partito, da Bo Xilai a Zhou Yongkang.',
     source: 'Fonti: Esri, Maxar (2016), Vantor (2026), The Economist, Copernicus Sentinel-2, OpenStreetMap · Mappa: Il Grand Continent',
     dates: ['Maggio 2016', 'Gennaio 2026'],
     courts: ['maggio 2016', 'gennaio 2026'],
